@@ -1,0 +1,16 @@
+{
+  "name": "yeri",
+  "version": "0.8.0",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --target=chrome110 --outfile=assets/app.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@mediapipe/tasks-vision": "^0.10.22-rc.20250304",
+    "esbuild": "^0.25.5",
+    "lucide": "^0.468.0",
+    "three": "^0.171.0"
+  },
+  "private": true
+}

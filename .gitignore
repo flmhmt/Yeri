@@ -1,0 +1,16 @@
+node_modules/
+.gradle/
+build/
+.idea/
+*.iml
+local.properties
+*.keystore
+*.p12
+*.jks
+*.pem
+.env
+.env.*
+*.apk
+*.aab
+test-output/
+__pycache__/
