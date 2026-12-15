@@ -1,0 +1,20 @@
+def lab(name):t.locator('[data-lab="'+name+'"]:visible').first.click(timeout=8000)
+def add(names):
+ with t.expect_file_chooser() as fc:lab('pick')
+ fc.value.set_files(['assets/'+n+'.png' for n in names])
+ t.locator('#labwait').wait_for(state='hidden')
+def make():
+ lab('make');t.wait_for_selector('#modelview',timeout=20000);t.wait_for_timeout(400)
+t.set_default_timeout(11000)
+snap('newhome');press('atelier');snap('empty3');assert t.locator('[data-lab="make"]').is_disabled()
+add(['vazo']*7);assert t.locator('.shot').count()==0
+add(['vazo']);assert t.locator('[data-lab="make"]').is_disabled()
+add(['vazo']);assert t.locator('[data-lab="make"]').is_enabled();snap('vform')
+t.fill('#modelName','Yeşil vazo');t.fill('#dim0','19');lab('ratios');t.locator('#shape').select_option('round');make();snap('vpreview')
+lab('keep');t.wait_for_selector('[data-lab="delete"]',timeout=22000);snap('saved')
+with t.expect_download(timeout=25000) as dl:lab('export')
+dl.value.save_as('test-output/v.glb')
+lab('placeDemo');snap('rdemo');press('views');press('view4');snap('rvase');press('back');press('exit')
+t.reload();press('models');snap('list3');t.locator('.saved').first.click();t.wait_for_selector('#modelview');snap('reloaded')
+lab('end');press('atelier');add(['tablo','vazo']);t.locator('#shape').select_option('box');t.fill('#dim2','3');make();snap('art3');lab('placeDemo');snap('artdemo');press('back');press('exit')
+press('atelier');add(['vazo']*6);make();snap('six');lab('form');lab('edit0');snap('edit3');lab('crop');bbox=t.locator('#maskView').bounding_box();tap(bbox['x']+25,bbox['y']+25);tap(bbox['x']+bbox['width']-25,bbox['y']+bbox['height']-25);lab('useMask');snap('full3')
