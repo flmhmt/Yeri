@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'"
+    />
+    <title>Yeri</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="stage" hidden>
+      <video id="live" muted autoplay playsinline></video
+      ><img id="photo" alt="" /><canvas id="view"></canvas
+      ><canvas id="guide"></canvas>
+      <header class="top">
+        <button class="round" data-act="back" aria-label="Geri">
+          <i data-lucide="arrow-left"></i></button
+        ><span id="mode"></span
+        ><button class="round" data-act="save" aria-label="Kaydet">
+          <i data-lucide="download"></i>
+        </button>
+      </header>
+      <div id="status"></div>
+      <div id="panel"></div>
+    </main>
+    <section id="home">
+      <nav>
+        <strong><i data-lucide="scan"></i><i data-lucide="box"></i>Yeri</strong
+        ><button class="soft round" data-act="info" aria-label="Yardım">
+          <i data-lucide="circle-help"></i>
+        </button>
+      </nav>
+      <button id="hero" data-act="place">
+        <span class="tag"><b></b> CANLI AR</span
+        ><span class="target"><em></em><em></em><em></em><em></em></span>
+        <div>
+          <h1>Mekâna yerleştir</h1>
+          <span>Ürünleri kendi alanında gör.</span>
+        </div>
+        <span class="cta"
+          ><i data-lucide="camera"></i> Yerleştir
+          <i data-lucide="arrow-up-right"></i
+        ></span>
+      </button>
+      <button class="roomsLaunch" data-act="rooms">
+        <i data-lucide="grid-2x2"></i
+        ><span>Odalarım<small>Oda oluştur ve tasarımlarını yönet</small></span
+        ><i data-lucide="arrow-up-right"></i>
+      </button>
+      <div class="labmenu">
+        <button data-act="atelier">
+          <i data-lucide="box"></i
+          ><span>3B model oluştur<small>2–6 fotoğrafla</small></span></button
+        ><button data-act="models">
+          <i data-lucide="layers"></i>Modellerim
+        </button>
+      </div>
+      <div class="pair options">
+        <button data-act="bg"><i data-lucide="image"></i>Fotoğraf seç</button
+        ><button data-act="demo">
+          <i data-lucide="armchair"></i>Örnek oda
+        </button>
+      </div>
+      <h2>Üzerinde dene</h2>
+      <div class="pair wear">
+        <button data-act="watch">
+          <img src="saat.png" alt="" /><span
+            >Saat <i data-lucide="arrow-up-right"></i
+          ></span></button
+        ><button data-act="shirt">
+          <img src="tisort.png" alt="" /><span
+            >Giyim <i data-lucide="arrow-up-right"></i
+          ></span>
+        </button>
+      </div>
+      <button class="foot" data-act="privacy">
+        <i data-lucide="shield-check"></i>Fotoğrafların cihazında kalır.
+      </button>
+    </section>
+    <aside id="shade" hidden><article id="sheet"></article></aside>
+    <div id="toast" hidden></div>
+    <input hidden id="pick" type="file" accept="image/*" /><input
+      hidden
+      id="model"
+      type="file"
+    />
+    <section id="lab" hidden></section>
+    <div id="labwait" hidden></div>
+    <input type="file" id="shots" hidden accept="image/*" multiple />
+    <section id="rooms" hidden></section>
+    <script src="app.js"></script>
+  </body>
+</html>
